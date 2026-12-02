@@ -1,0 +1,139 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600;700&family=Syncopate:wght@700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #141618;
+  --surface: #1B1E21;
+  --surface-hover: #23282D;
+  --surface-alt: #16191C;
+  --border: #2A2E32;
+  --border-light: #3D434A;
+  --text: #F2EFE6;
+  --muted: #8A9097;
+  --muted-dark: #555A61;
+  --accent: #5B8DEF;
+  --accent-hover: #78A5FF;
+  color-scheme: dark;
+}
+
+html.light,
+[data-theme="light"] {
+  --bg: #F5F4EE;
+  --surface: #FFFFFF;
+  --surface-hover: #EAE8DF;
+  --surface-alt: #ECEAE0;
+  --border: #D0CBBF;
+  --border-light: #B8B2A4;
+  --text: #141618;
+  --muted: #5C626A;
+  --muted-dark: #787E88;
+  --accent: #1E5AE6;
+  --accent-hover: #1342B0;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color: var(--text);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+body {
+  background-color: transparent;
+  color: var(--text);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* Fallback overrides for light mode */
+html.light .bg-surface {
+  background-color: #FFFFFF;
+}
+
+html.light .bg-surface-alt {
+  background-color: #ECEAE0;
+}
+
+html.light .text-text {
+  color: #141618;
+}
+
+html.light .text-muted {
+  color: #5C626A;
+}
+
+html.light .border-border {
+  border-color: #D2CDC0;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-light);
+}
+
+/* Selection */
+::selection {
+  background: var(--accent);
+  color: #FFFFFF;
+}
+
+/* Technical frame line utilities */
+.technical-grid {
+  background-size: 28px 28px;
+  background-image: 
+    linear-gradient(to right, rgba(138, 144, 151, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(138, 144, 151, 0.07) 1px, transparent 1px);
+}
+
+/* Corner bracket borders */
+.corner-bracket {
+  position: relative;
+}
+
+.corner-bracket::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  width: 8px;
+  height: 8px;
+  border-top: 1px solid var(--muted);
+  border-left: 1px solid var(--muted);
+  pointer-events: none;
+}
+
+.corner-bracket::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  right: -1px;
+  width: 8px;
+  height: 8px;
+  border-bottom: 1px solid var(--muted);
+  border-right: 1px solid var(--muted);
+  pointer-events: none;
+}
